@@ -72,6 +72,19 @@ lockBusyAfterUnarchive:   true
 
 ## 安装
 
+从 GitHub 装（推荐）：
+
+```powershell
+git clone https://github.com/qingshanjiluo/dsh-session-holders.git F:\study\dsh-session-holders
+powershell -ExecutionPolicy Bypass -File F:\study\dsh-session-holders\scripts\install.ps1 -Profile desktop
+```
+
+`install.ps1` 会做三件事：在 profile 的 `node_modules` 建 junction、往
+`package.json` 写 `link:` 依赖、往 `cordis.patch.yml` 追加挂载行（已有则跳过）。
+装完重启该 profile 的 DSH，刷新页面。
+
+手动装（等价）：
+
 ```powershell
 # 1) 放进 profile 依赖（示例：desktop profile）
 cd $env:USERPROFILE\.dsh\profiles\desktop
@@ -84,6 +97,9 @@ pnpm add "link:F:/study/dsh-session-holders"
 
 # 3) 重启 DSH（或让 patchReload 热加载），刷新页面
 ```
+
+卸载：删掉 `cordis.patch.yml` 里的 `session-holders` 插入行，
+`pnpm remove dsh-session-holders`，再删 junction。
 
 ## 兼容性
 
