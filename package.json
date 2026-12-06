@@ -1,0 +1,52 @@
+{
+  "name": "dsh-session-holders",
+  "version": "0.1.0",
+  "description": "多端 PID 会话持有面板：显示哪些 DSH 进程持有哪些对话，并提供释放 / 结束端操作。",
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": {
+      "default": "./lib/index.js"
+    },
+    "./client": "./lib/client.js",
+    "./package.json": "./package.json"
+  },
+  "icon": "./icon.svg",
+  "files": [
+    "lib",
+    "icon.svg",
+    "README.md",
+    "scripts"
+  ],
+  "dsh": {
+    "client": {
+      "platform": "web",
+      "immediately": true
+    }
+  },
+  "author": {
+    "name": "最中幻想",
+    "email": "andyloveanny@wechat"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/qingshanjiluo/dsh-session-holders.git"
+  },
+  "homepage": "https://github.com/qingshanjiluo/dsh-session-holders#readme",
+  "bugs": {
+    "url": "https://github.com/qingshanjiluo/dsh-session-holders/issues"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "license": "MIT",
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "session",
+    "pid",
+    "lock",
+    "holder"
+  ]
+}
